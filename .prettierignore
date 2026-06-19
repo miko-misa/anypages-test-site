@@ -1,0 +1,10 @@
+# Vendored EmDash agent skills (kept verbatim; contain illustrative pseudo-code)
+.agents/
+.claude/
+
+# Build output / generated
+dist/
+.astro/
+.wrangler/
+node_modules/
+worker-configuration.d.ts

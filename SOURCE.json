@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/emdash-cms/templates.git",
+  "template": "blog-cloudflare",
+  "commit": "2e30876319849b186358fae68504d95c1af13cc2",
+  "committedAt": "2026-06-12T06:59:15+01:00",
+  "vendoredAt": "2026-06-14",
+  "note": "Vendored from upstream blog-cloudflare, then reduced to a blank site (blog content removed) and given the fixed-stack injection (bun + eslint + prettier). See STACK.md for exactly what changed and how to re-vendor."
+}
