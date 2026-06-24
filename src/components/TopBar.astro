@@ -1,0 +1,90 @@
+---
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  siteName?: string;
+  items?: NavItem[];
+}
+
+const {
+  siteName = "My Site",
+  items = [
+    { label: "Home", href: "/" },
+    { label: "Admin", href: "/_emdash/admin" },
+  ],
+} = Astro.props;
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="topbar__brand" href="/">{siteName}</a>
+    <nav class="topbar__nav" aria-label="Primary">
+      {
+        items.map((item) => (
+          <a
+            class="topbar__link"
+            href={item.href}
+            aria-current={currentPath === item.href ? "page" : undefined}
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<style>
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .topbar__inner {
+    max-width: 72rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 3.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+
+  .topbar__brand {
+    font-weight: 700;
+    font-size: 1.125rem;
+    color: #1a1a1a;
+    text-decoration: none;
+  }
+
+  .topbar__nav {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .topbar__link {
+    color: #6b7280;
+    text-decoration: none;
+    font-size: 0.9375rem;
+    transition: color 0.15s ease;
+  }
+
+  .topbar__link:hover {
+    color: #1a1a1a;
+  }
+
+  .topbar__link[aria-current="page"] {
+    color: #1a1a1a;
+    font-weight: 600;
+  }
+</style>
